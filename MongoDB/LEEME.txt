@@ -1,0 +1,70 @@
+# PayGrid | NeonByte Studios
+
+## Descripción del proyecto
+
+PayGrid es una propuesta de solución tecnológica orientada a la gestión de gastos compartidos en actividades universitarias y sociales. Permite organizar participantes, registrar gastos, distribuir montos, controlar pagos pendientes y consultar saldos individuales, facilitando la transparencia financiera entre los integrantes de una actividad.
+
+El proyecto fue desarrollado como parte del Trabajo Final del curso de Base de Datos de la Universidad Peruana de Ciencias Aplicadas (UPC).
+
+## Integrantes
+
+- Cuicapuza Flores, Danielynn Alejandra.
+- Ibarra Romero, José Alfredo.
+- Meléndez Geldres, José Luis.
+- Sanchez Ortiz, Diego Mariano.
+- Tolentino Cardoza, Brenda Ivana.
+
+## Tecnologías utilizadas
+
+- SQL Server — Base de datos relacional.
+- MongoDB Atlas — Base de datos no relacional.
+- Visual Studio Code — Entorno de desarrollo.
+- ERD Editor — Modelado relacional.
+- Hackolade — Modelado documental.
+- Git y GitHub — Control de versiones.
+
+## Implementación
+
+### Base de datos relacional
+
+- 28 tablas con restricciones de integridad.
+- 15 consultas SQL.
+- 6 funciones definidas por el usuario.
+- 7 procedimientos almacenados.
+- 4 triggers históricos y de control.
+- 3 índices adicionales.
+- Pruebas de funcionamiento y análisis de optimización.
+
+### Base de datos no relacional
+
+- 3 colecciones documentales.
+- 3 validadores JSON Schema.
+- 3 índices adicionales.
+- 12 consultas convencionales.
+- 5 consultas de agregación.
+- 5 operaciones CRUD.
+- Pruebas de validación de documentos.
+
+## Organización del repositorio
+
+- **SQL_Server:** scripts de creación, carga de datos, programación, consultas, pruebas y optimización.
+- **MongoDB:** scripts de implementación, documentos JSON, validadores y consultas.
+- **Diagramas:** modelos de datos relacionales y documentales.
+
+## Instrucciones de ejecución
+
+Para SQL Server, ejecutar los scripts numerados del 01 al 06, respetando sus dependencias y realizando las pruebas de modificación por separado.
+
+Para MongoDB, establecer la conexión con MongoDB Atlas y ejecutar el script correspondiente sobre la base de datos PayGrid de pruebas.
+
+## Información académica
+
+- Universidad: Universidad Peruana de Ciencias Aplicadas.
+- Facultad: Ingeniería.
+- Curso: Base de Datos – 1ASI0787.
+- NRC: 18582.
+- Docente: Juan Antonio Flores Moroco.
+- Entrega: Trabajo Final 1 (TF1).
+- Año: 2026.
+
+Proyecto desarrollado con fines académicos.

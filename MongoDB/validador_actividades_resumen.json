@@ -1,0 +1,147 @@
+{
+  "validator": {
+    "$jsonSchema": {
+      "bsonType": "object",
+      "required": [
+        "id_actividad",
+        "nombre",
+        "categoria",
+        "estado",
+        "moneda",
+        "organizador",
+        "participantes",
+        "totales"
+      ],
+      "properties": {
+        "id_actividad": {
+          "bsonType": "int",
+          "minimum": 1,
+          "description": "Id de la actividad en SQL Server; obligatorio"
+        },
+        "nombre": {
+          "bsonType": "string",
+          "description": "Nombre de la actividad; obligatorio"
+        },
+        "categoria": {
+          "enum": [
+            "Salida gastronómica",
+            "Proyecto universitario",
+            "Viaje grupal",
+            "Convivencia/Roommates",
+            "Deporte"
+          ],
+          "description": "Categoría válida de la actividad"
+        },
+        "estado": {
+          "enum": [
+            "EN_PLANIFICACION",
+            "ACTIVA",
+            "EN_LIQUIDACION",
+            "CERRADA",
+            "CANCELADA"
+          ],
+          "description": "Estado válido de la actividad"
+        },
+        "moneda": {
+          "enum": [
+            "PEN",
+            "USD"
+          ],
+          "description": "Debe ser PEN o USD"
+        },
+        "fecha_evento": {
+          "bsonType": "date",
+          "description": "Fecha del evento"
+        },
+        "organizador": {
+          "bsonType": "object",
+          "required": [
+            "id_usuario",
+            "nombre"
+          ],
+          "properties": {
+            "id_usuario": {
+              "bsonType": "int",
+              "minimum": 1,
+              "description": "Id del organizador"
+            },
+            "nombre": {
+              "bsonType": "string",
+              "description": "Nombre del organizador"
+            }
+          }
+        },
+        "participantes": {
+          "bsonType": "array",
+          "minItems": 1,
+          "items": {
+            "bsonType": "object",
+            "required": [
+              "id_usuario",
+              "nombre",
+              "saldo_neto"
+            ],
+            "properties": {
+              "id_usuario": {
+                "bsonType": "int",
+                "minimum": 1,
+                "description": "Id del participante"
+              },
+              "nombre": {
+                "bsonType": "string",
+                "description": "Nombre"
+              },
+              "es_organizador": {
+                "bsonType": "bool"
+              },
+              "saldo_neto": {
+                "bsonType": [
+                  "double",
+                  "int"
+                ],
+                "description": "Positivo: le deben; negativo: debe"
+              }
+            }
+          }
+        },
+        "gastos_recientes": {
+          "bsonType": "array",
+          "description": "Patrón subset: solo los últimos gastos; el historial completo está en SQL Server"
+        },
+        "totales": {
+          "bsonType": "object",
+          "required": [
+            "total_gastado",
+            "cantidad_gastos"
+          ],
+          "properties": {
+            "total_gastado": {
+              "bsonType": [
+                "double",
+                "int"
+              ],
+              "minimum": 0
+            },
+            "cantidad_gastos": {
+              "bsonType": "int",
+              "minimum": 0
+            },
+            "presupuesto": {
+              "bsonType": [
+                "double",
+                "int"
+              ],
+              "minimum": 0
+            }
+          }
+        },
+        "actualizado_en": {
+          "bsonType": "date",
+          "description": "Fecha de la última sincronización"
+        }
+      }
+    }
+  },
+  "validationLevel": "strict",
+  "validationAction": "error"
+}

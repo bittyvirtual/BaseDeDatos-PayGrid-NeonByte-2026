@@ -1,0 +1,746 @@
+{
+  "base_de_datos": "PayGrid",
+  "indices": [
+    {
+      "coleccion": "actividades_resumen",
+      "campos": {
+        "id_actividad": 1
+      },
+      "opciones": {
+        "unique": true,
+        "name": "uq_actividad_id"
+      },
+      "comando_mongosh": "db.actividades_resumen.createIndex({ id_actividad: 1 }, { unique: true, name: 'uq_actividad_id' });"
+    },
+    {
+      "coleccion": "comprobantes",
+      "campos": {
+        "origen": 1,
+        "id_referencia": 1
+      },
+      "opciones": {
+        "name": "ix_comprobante_origen_referencia"
+      },
+      "nota": "No es único: un gasto o pago puede tener más de un comprobante.",
+      "comando_mongosh": "db.comprobantes.createIndex({ origen: 1, id_referencia: 1 }, { name: 'ix_comprobante_origen_referencia' });"
+    },
+    {
+      "coleccion": "bitacora_auditoria",
+      "campos": {
+        "fecha": -1
+      },
+      "opciones": {
+        "name": "ix_bitacora_fecha"
+      },
+      "comando_mongosh": "db.bitacora_auditoria.createIndex({ fecha: -1 }, { name: 'ix_bitacora_fecha' });"
+    }
+  ],
+  "consultas_por_historia": [
+    {
+      "historia_usuario": "HU03",
+      "titulo": "Creación de actividad",
+      "requisito": "RF03",
+      "consultas": [
+        {
+          "id": "N02",
+          "titulo": "Actividades abiertas con gasto de al menos S/ 300",
+          "historia_usuario": "HU03",
+          "requisito": "RF03",
+          "integrante": "Cuicapuza Flores, Danielynn Alejandra",
+          "coleccion": "actividades_resumen",
+          "operacion": "find",
+          "filtro": {
+            "moneda": "PEN",
+            "estado": {
+              "$in": [
+                "ACTIVA",
+                "EN_LIQUIDACION"
+              ]
+            },
+            "totales.total_gastado": {
+              "$gte": 300
+            }
+          },
+          "proyeccion": {
+            "nombre": 1,
+            "estado": 1,
+            "totales.total_gastado": 1,
+            "totales.presupuesto": 1,
+            "_id": 0
+          },
+          "comando_mongosh": "db.actividades_resumen.find({\"moneda\": \"PEN\", \"estado\": {\"$in\": [\"ACTIVA\", \"EN_LIQUIDACION\"]}, \"totales.total_gastado\": {\"$gte\": 300}}, {\"nombre\": 1, \"estado\": 1, \"totales.total_gastado\": 1, \"totales.presupuesto\": 1, \"_id\": 0});",
+          "explicacion": "Filtra actividades en soles que siguen abiertas ($in) y cuyo gasto total es de al menos S/ 300 ($gte)."
+        },
+        {
+          "id": "A04",
+          "titulo": "Top 3 actividades en soles con mayor gasto y su presupuesto",
+          "historia_usuario": "HU03",
+          "requisito": "RF03",
+          "integrante": "Cuicapuza Flores, Danielynn Alejandra",
+          "coleccion": "actividades_resumen",
+          "operacion": "aggregate",
+          "pipeline": [
+            {
+              "$match": {
+                "moneda": "PEN"
+              }
+            },
+            {
+              "$project": {
+                "_id": 0,
+                "nombre": 1,
+                "estado": 1,
+                "total_gastado": "$totales.total_gastado",
+                "presupuesto": "$totales.presupuesto"
+              }
+            },
+            {
+              "$sort": {
+                "total_gastado": -1
+              }
+            },
+            {
+              "$limit": 3
+            }
+          ],
+          "comando_mongosh": "db.actividades_resumen.aggregate([\n  {\n    \"$match\": {\n      \"moneda\": \"PEN\"\n    }\n  },\n  {\n    \"$project\": {\n      \"_id\": 0,\n      \"nombre\": 1,\n      \"estado\": 1,\n      \"total_gastado\": \"$totales.total_gastado\",\n      \"presupuesto\": \"$totales.presupuesto\"\n    }\n  },\n  {\n    \"$sort\": {\n      \"total_gastado\": -1\n    }\n  },\n  {\n    \"$limit\": 3\n  }\n]);",
+          "explicacion": "Proyecta nombre, gasto y presupuesto de las actividades en soles y muestra las 3 con mayor gasto."
+        }
+      ]
+    },
+    {
+      "historia_usuario": "HU06",
+      "titulo": "Adjuntar comprobante de gasto",
+      "requisito": "RF07",
+      "consultas": [
+        {
+          "id": "N07",
+          "titulo": "Boletas o facturas con algún ítem mayor a S/ 40",
+          "historia_usuario": "HU06",
+          "requisito": "RF07",
+          "integrante": "Sanchez Ortiz, Diego Mariano",
+          "coleccion": "comprobantes",
+          "operacion": "find",
+          "filtro": {
+            "tipo": {
+              "$in": [
+                "BOLETA",
+                "FACTURA"
+              ]
+            },
+            "items.precio": {
+              "$gt": 40
+            },
+            "origen": "GASTO",
+            "id_actividad": {
+              "$in": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          "proyeccion": {
+            "tipo": 1,
+            "emisor.razon_social": 1,
+            "monto_detectado": 1,
+            "_id": 0,
+            "items": 1
+          },
+          "comando_mongosh": "db.comprobantes.find({\"tipo\": {\"$in\": [\"BOLETA\", \"FACTURA\"]}, \"items.precio\": {\"$gt\": 40}, \"origen\": \"GASTO\", \"id_actividad\": {\"$in\": [1, 2, 3, 4, 5]}}, {\"tipo\": 1, \"emisor.razon_social\": 1, \"monto_detectado\": 1, \"_id\": 0, \"items\": 1});",
+          "explicacion": "Boletas o facturas que tienen algún ítem con precio mayor a S/ 40 (consulta sobre un arreglo de subdocumentos)."
+        },
+        {
+          "id": "N10",
+          "titulo": "Comprobantes de viaje en disputa",
+          "historia_usuario": "HU06",
+          "requisito": "RF07",
+          "integrante": "Tolentino Cardoza, Brenda Ivana",
+          "coleccion": "comprobantes",
+          "operacion": "find",
+          "filtro": {
+            "$and": [
+              {
+                "etiquetas": "viaje"
+              },
+              {
+                "etiquetas": "en_disputa"
+              }
+            ]
+          },
+          "proyeccion": {
+            "id_referencia": 1,
+            "tipo": 1,
+            "monto_detectado": 1,
+            "etiquetas": 1,
+            "_id": 0
+          },
+          "comando_mongosh": "db.comprobantes.find({\"$and\": [{\"etiquetas\": \"viaje\"}, {\"etiquetas\": \"en_disputa\"}]}, {\"id_referencia\": 1, \"tipo\": 1, \"monto_detectado\": 1, \"etiquetas\": 1, \"_id\": 0});",
+          "explicacion": "Comprobantes que tienen a la vez las etiquetas viaje y en_disputa."
+        },
+        {
+          "id": "A01",
+          "titulo": "Total y promedio del monto detectado por tipo de comprobante de gasto validado en PEN (actividades iniciales)",
+          "historia_usuario": "HU06",
+          "requisito": "RF07",
+          "integrante": "Sanchez Ortiz, Diego Mariano",
+          "coleccion": "comprobantes",
+          "operacion": "aggregate",
+          "pipeline": [
+            {
+              "$match": {
+                "estado_validacion": "VALIDADO",
+                "origen": "GASTO",
+                "id_actividad": {
+                  "$in": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                }
+              }
+            },
+            {
+              "$group": {
+                "_id": "$tipo",
+                "cantidad": {
+                  "$sum": 1
+                },
+                "monto_total": {
+                  "$sum": "$monto_detectado"
+                },
+                "monto_promedio": {
+                  "$avg": "$monto_detectado"
+                }
+              }
+            },
+            {
+              "$sort": {
+                "monto_total": -1
+              }
+            }
+          ],
+          "comando_mongosh": "db.comprobantes.aggregate([\n  {\n    \"$match\": {\n      \"estado_validacion\": \"VALIDADO\",\n      \"origen\": \"GASTO\",\n      \"id_actividad\": {\n        \"$in\": [\n          1,\n          2,\n          3,\n          4,\n          5\n        ]\n      }\n    }\n  },\n  {\n    \"$group\": {\n      \"_id\": \"$tipo\",\n      \"cantidad\": {\n        \"$sum\": 1\n      },\n      \"monto_total\": {\n        \"$sum\": \"$monto_detectado\"\n      },\n      \"monto_promedio\": {\n        \"$avg\": \"$monto_detectado\"\n      }\n    }\n  },\n  {\n    \"$sort\": {\n      \"monto_total\": -1\n    }\n  }\n]);",
+          "explicacion": "Agrupa los comprobantes de gasto validados por tipo y calcula cantidad, total ($sum) y promedio ($avg)."
+        }
+      ]
+    },
+    {
+      "historia_usuario": "HU10",
+      "titulo": "Consulta de saldo neto",
+      "requisito": "RF12",
+      "consultas": [
+        {
+          "id": "N03",
+          "titulo": "Las 2 actividades con mayor gasto en PEN",
+          "historia_usuario": "HU10",
+          "requisito": "RF12",
+          "integrante": "Ibarra Romero, José Alfredo",
+          "coleccion": "actividades_resumen",
+          "operacion": "find",
+          "filtro": {
+            "moneda": "PEN"
+          },
+          "proyeccion": {
+            "nombre": 1,
+            "totales.total_gastado": 1,
+            "_id": 0
+          },
+          "sort": {
+            "totales.total_gastado": -1
+          },
+          "limit": 2,
+          "comando_mongosh": "db.actividades_resumen.find({\"moneda\": \"PEN\"}, {\"nombre\": 1, \"totales.total_gastado\": 1, \"_id\": 0}).sort({\"totales.total_gastado\": -1}).limit(2);",
+          "explicacion": "Ordena por total gastado de mayor a menor (sort -1) y se queda con las 2 primeras (limit)."
+        },
+        {
+          "id": "N11",
+          "titulo": "Resumen de una sola actividad (findOne)",
+          "historia_usuario": "HU10",
+          "requisito": "RF12",
+          "integrante": "Cuicapuza Flores, Danielynn Alejandra",
+          "coleccion": "actividades_resumen",
+          "operacion": "findOne",
+          "filtro": {
+            "id_actividad": 3
+          },
+          "proyeccion": {
+            "nombre": 1,
+            "estado": 1,
+            "totales": 1,
+            "_id": 0
+          },
+          "comando_mongosh": "db.actividades_resumen.findOne({\"id_actividad\": 3}, {\"nombre\": 1, \"estado\": 1, \"totales\": 1, \"_id\": 0});",
+          "explicacion": "Devuelve un solo documento (findOne) con el resumen de la actividad 3."
+        },
+        {
+          "id": "A03",
+          "titulo": "Gasto total por categoría de actividad en PEN",
+          "historia_usuario": "HU10",
+          "requisito": "RF12",
+          "integrante": "Ibarra Romero, José Alfredo",
+          "coleccion": "actividades_resumen",
+          "operacion": "aggregate",
+          "pipeline": [
+            {
+              "$match": {
+                "estado": {
+                  "$ne": "CANCELADA"
+                },
+                "moneda": "PEN"
+              }
+            },
+            {
+              "$group": {
+                "_id": "$categoria",
+                "actividades": {
+                  "$sum": 1
+                },
+                "total_gastado": {
+                  "$sum": "$totales.total_gastado"
+                }
+              }
+            },
+            {
+              "$sort": {
+                "total_gastado": -1
+              }
+            }
+          ],
+          "comando_mongosh": "db.actividades_resumen.aggregate([\n  {\n    \"$match\": {\n      \"estado\": {\n        \"$ne\": \"CANCELADA\"\n      },\n      \"moneda\": \"PEN\"\n    }\n  },\n  {\n    \"$group\": {\n      \"_id\": \"$categoria\",\n      \"actividades\": {\n        \"$sum\": 1\n      },\n      \"total_gastado\": {\n        \"$sum\": \"$totales.total_gastado\"\n      }\n    }\n  },\n  {\n    \"$sort\": {\n      \"total_gastado\": -1\n    }\n  }\n]);",
+          "explicacion": "Agrupa las actividades en soles no canceladas por categoría y suma su gasto total."
+        }
+      ]
+    },
+    {
+      "historia_usuario": "HU11",
+      "titulo": "Reporte de deudores",
+      "requisito": "RF12",
+      "consultas": [
+        {
+          "id": "N04",
+          "titulo": "Actividades no cerradas con participantes que deben",
+          "historia_usuario": "HU11",
+          "requisito": "RF12",
+          "integrante": "Ibarra Romero, José Alfredo",
+          "coleccion": "actividades_resumen",
+          "operacion": "find",
+          "filtro": {
+            "estado": {
+              "$nin": [
+                "CERRADA",
+                "CANCELADA"
+              ]
+            },
+            "participantes.saldo_neto": {
+              "$lt": 0
+            }
+          },
+          "proyeccion": {
+            "nombre": 1,
+            "participantes.nombre": 1,
+            "participantes.saldo_neto": 1,
+            "_id": 0
+          },
+          "comando_mongosh": "db.actividades_resumen.find({\"estado\": {\"$nin\": [\"CERRADA\", \"CANCELADA\"]}, \"participantes.saldo_neto\": {\"$lt\": 0}}, {\"nombre\": 1, \"participantes.nombre\": 1, \"participantes.saldo_neto\": 1, \"_id\": 0});",
+          "explicacion": "Actividades que no están cerradas ni canceladas ($nin) y que tienen al menos un participante con saldo negativo ($lt 0)."
+        }
+      ]
+    },
+    {
+      "historia_usuario": "HU12",
+      "titulo": "Historial de actividades",
+      "requisito": "RF12",
+      "consultas": [
+        {
+          "id": "N01",
+          "titulo": "Actividades en las que participa un usuario",
+          "historia_usuario": "HU12",
+          "requisito": "RF12",
+          "integrante": "Cuicapuza Flores, Danielynn Alejandra",
+          "coleccion": "actividades_resumen",
+          "operacion": "find",
+          "filtro": {
+            "participantes.id_usuario": 1
+          },
+          "proyeccion": {
+            "nombre": 1,
+            "estado": 1,
+            "totales.total_gastado": 1,
+            "_id": 0
+          },
+          "sort": {
+            "fecha_evento": -1
+          },
+          "comando_mongosh": "db.actividades_resumen.find({\"participantes.id_usuario\": 1}, {\"nombre\": 1, \"estado\": 1, \"totales.total_gastado\": 1, \"_id\": 0}).sort({\"fecha_evento\": -1});",
+          "explicacion": "Busca dentro del arreglo embebido participantes las actividades del usuario 1 y las ordena de la más reciente a la más antigua."
+        }
+      ]
+    },
+    {
+      "historia_usuario": "HU14",
+      "titulo": "Reporte de incidencias",
+      "requisito": "RF14",
+      "consultas": [
+        {
+          "id": "N08",
+          "titulo": "Comprobantes pendientes o rechazados (del más antiguo al más reciente)",
+          "historia_usuario": "HU14",
+          "requisito": "RF14",
+          "integrante": "Sanchez Ortiz, Diego Mariano",
+          "coleccion": "comprobantes",
+          "operacion": "find",
+          "filtro": {
+            "$or": [
+              {
+                "estado_validacion": "PENDIENTE"
+              },
+              {
+                "estado_validacion": "RECHAZADO"
+              }
+            ]
+          },
+          "proyeccion": {
+            "origen": 1,
+            "id_referencia": 1,
+            "tipo": 1,
+            "estado_validacion": 1,
+            "subido_por.nombre": 1,
+            "_id": 0,
+            "etiquetas": 1
+          },
+          "sort": {
+            "fecha_subida": 1
+          },
+          "comando_mongosh": "db.comprobantes.find({\"$or\": [{\"estado_validacion\": \"PENDIENTE\"}, {\"estado_validacion\": \"RECHAZADO\"}]}, {\"origen\": 1, \"id_referencia\": 1, \"tipo\": 1, \"estado_validacion\": 1, \"subido_por.nombre\": 1, \"_id\": 0, \"etiquetas\": 1}).sort({\"fecha_subida\": 1});",
+          "explicacion": "Comprobantes pendientes o rechazados ($or), del más antiguo al más reciente."
+        },
+        {
+          "id": "N12",
+          "titulo": "Segunda página de comprobantes (skip + limit, 5 por página)",
+          "historia_usuario": "HU14",
+          "requisito": "RF14",
+          "integrante": "Sanchez Ortiz, Diego Mariano",
+          "coleccion": "comprobantes",
+          "operacion": "find",
+          "filtro": {},
+          "proyeccion": {
+            "origen": 1,
+            "id_referencia": 1,
+            "tipo": 1,
+            "_id": 0
+          },
+          "sort": {
+            "fecha_subida": -1
+          },
+          "skip": 5,
+          "limit": 5,
+          "comando_mongosh": "db.comprobantes.find({}, {\"origen\": 1, \"id_referencia\": 1, \"tipo\": 1, \"_id\": 0}).sort({\"fecha_subida\": -1}).skip(5).limit(5);",
+          "explicacion": "Paginación: salta los 5 primeros comprobantes (skip) y muestra los 5 siguientes (limit)."
+        },
+        {
+          "id": "A05",
+          "titulo": "Comprobantes por estado de validación en actividades de viaje",
+          "historia_usuario": "HU14",
+          "requisito": "RF14",
+          "integrante": "Tolentino Cardoza, Brenda Ivana",
+          "coleccion": "comprobantes",
+          "operacion": "aggregate",
+          "pipeline": [
+            {
+              "$match": {
+                "etiquetas": "viaje"
+              }
+            },
+            {
+              "$group": {
+                "_id": "$estado_validacion",
+                "cantidad": {
+                  "$sum": 1
+                }
+              }
+            },
+            {
+              "$sort": {
+                "cantidad": -1
+              }
+            }
+          ],
+          "comando_mongosh": "db.comprobantes.aggregate([\n  {\n    \"$match\": {\n      \"etiquetas\": \"viaje\"\n    }\n  },\n  {\n    \"$group\": {\n      \"_id\": \"$estado_validacion\",\n      \"cantidad\": {\n        \"$sum\": 1\n      }\n    }\n  },\n  {\n    \"$sort\": {\n      \"cantidad\": -1\n    }\n  }\n]);",
+          "explicacion": "Agrupa los comprobantes etiquetados como viaje según su estado de validación."
+        }
+      ]
+    },
+    {
+      "historia_usuario": "HU15",
+      "titulo": "Bitácora de auditoría",
+      "requisito": "RF15",
+      "consultas": [
+        {
+          "id": "N05",
+          "titulo": "Acciones de la administradora general en noviembre",
+          "historia_usuario": "HU15",
+          "requisito": "RF15",
+          "integrante": "Meléndez Geldres, José Luis",
+          "coleccion": "bitacora_auditoria",
+          "operacion": "find",
+          "filtro": {
+            "administrador.id_usuario": 15,
+            "fecha": {
+              "$gte": {
+                "$date": "2026-11-01T00:00:00Z"
+              },
+              "$lt": {
+                "$date": "2026-12-01T00:00:00Z"
+              }
+            }
+          },
+          "proyeccion": {
+            "fecha": 1,
+            "entidad": 1,
+            "id_registro": 1,
+            "accion": 1,
+            "motivo": 1,
+            "_id": 0
+          },
+          "sort": {
+            "fecha": -1
+          },
+          "comando_mongosh": "db.bitacora_auditoria.find({\"administrador.id_usuario\": 15, \"fecha\": {\"$gte\": ISODate(\"2026-11-01T00:00:00Z\"), \"$lt\": ISODate(\"2026-12-01T00:00:00Z\")}}, {\"fecha\": 1, \"entidad\": 1, \"id_registro\": 1, \"accion\": 1, \"motivo\": 1, \"_id\": 0}).sort({\"fecha\": -1});",
+          "explicacion": "Acciones de la administradora (id 15) dentro de noviembre usando un rango de fechas ($gte / $lt)."
+        },
+        {
+          "id": "N06",
+          "titulo": "Cantidad de anulaciones hechas por un ADMIN_GENERAL",
+          "historia_usuario": "HU15",
+          "requisito": "RF15",
+          "integrante": "Meléndez Geldres, José Luis",
+          "coleccion": "bitacora_auditoria",
+          "operacion": "countDocuments",
+          "filtro": {
+            "$and": [
+              {
+                "administrador.rol": "ADMIN_GENERAL"
+              },
+              {
+                "accion": "ANULACION"
+              }
+            ]
+          },
+          "comando_mongosh": "db.bitacora_auditoria.countDocuments({\"$and\": [{\"administrador.rol\": \"ADMIN_GENERAL\"}, {\"accion\": \"ANULACION\"}]});",
+          "explicacion": "Cuenta (countDocuments) las anulaciones registradas por un ADMIN_GENERAL; ambas condiciones con $and."
+        },
+        {
+          "id": "A02",
+          "titulo": "Cantidad de acciones de auditoría por administrador",
+          "historia_usuario": "HU15",
+          "requisito": "RF15",
+          "integrante": "Meléndez Geldres, José Luis",
+          "coleccion": "bitacora_auditoria",
+          "operacion": "aggregate",
+          "pipeline": [
+            {
+              "$group": {
+                "_id": "$administrador.nombre",
+                "total_acciones": {
+                  "$sum": 1
+                }
+              }
+            },
+            {
+              "$sort": {
+                "total_acciones": -1
+              }
+            }
+          ],
+          "comando_mongosh": "db.bitacora_auditoria.aggregate([\n  {\n    \"$group\": {\n      \"_id\": \"$administrador.nombre\",\n      \"total_acciones\": {\n        \"$sum\": 1\n      }\n    }\n  },\n  {\n    \"$sort\": {\n      \"total_acciones\": -1\n    }\n  }\n]);",
+          "explicacion": "Agrupa la bitácora por administrador y cuenta cuántas acciones hizo cada uno."
+        }
+      ]
+    },
+    {
+      "historia_usuario": "HU17",
+      "titulo": "Revisión de ajustes financieros",
+      "requisito": "RF17",
+      "consultas": [
+        {
+          "id": "N09",
+          "titulo": "Eventos de auditoría que cambiaron el impacto financiero de un gasto",
+          "historia_usuario": "HU17",
+          "requisito": "RF17",
+          "integrante": "Tolentino Cardoza, Brenda Ivana",
+          "coleccion": "bitacora_auditoria",
+          "operacion": "find",
+          "filtro": {
+            "entidad": "Gasto",
+            "cambios.campo": "impacto_financiero"
+          },
+          "proyeccion": {
+            "id_registro": 1,
+            "accion": 1,
+            "cambios": 1,
+            "motivo": 1,
+            "administrador.nombre": 1,
+            "_id": 0
+          },
+          "comando_mongosh": "db.bitacora_auditoria.find({\"entidad\": \"Gasto\", \"cambios.campo\": \"impacto_financiero\"}, {\"id_registro\": 1, \"accion\": 1, \"cambios\": 1, \"motivo\": 1, \"administrador.nombre\": 1, \"_id\": 0});",
+          "explicacion": "Eventos de auditoría sobre gastos cuyo arreglo cambios incluye el campo impacto_financiero."
+        }
+      ]
+    }
+  ],
+  "crud": [
+    {
+      "id": "C01",
+      "titulo": "insertOne(): registrar un comprobante",
+      "historia_usuario": "HU06",
+      "requisito": "RF07",
+      "integrante": "Sanchez Ortiz, Diego Mariano",
+      "coleccion": "comprobantes",
+      "operacion": "insertOne",
+      "documento": {
+        "origen": "GASTO",
+        "id_referencia": 13,
+        "id_actividad": 5,
+        "tipo": "BOLETA",
+        "archivo": {
+          "url": "https://cdn.paygrid.pe/gastos/13/super.jpg",
+          "formato": "jpg",
+          "tamano_kb": 540
+        },
+        "monto_detectado": 210.0,
+        "subido_por": {
+          "id_usuario": 11,
+          "nombre": "Lucía Vargas Peña"
+        },
+        "fecha_subida": {
+          "$date": "2026-11-27T10:00:00Z"
+        },
+        "estado_validacion": "PENDIENTE",
+        "etiquetas": [
+          "vivienda"
+        ]
+      },
+      "comando_mongosh": "db.comprobantes.insertOne({\"origen\": \"GASTO\", \"id_referencia\": Int32(13), \"id_actividad\": Int32(5), \"tipo\": \"BOLETA\", \"archivo\": {\"url\": \"https://cdn.paygrid.pe/gastos/13/super.jpg\", \"formato\": \"jpg\", \"tamano_kb\": Int32(540)}, \"monto_detectado\": 210.0, \"subido_por\": {\"id_usuario\": Int32(11), \"nombre\": \"Lucía Vargas Peña\"}, \"fecha_subida\": ISODate(\"2026-11-27T10:00:00Z\"), \"estado_validacion\": \"PENDIENTE\", \"etiquetas\": [\"vivienda\"]});"
+    },
+    {
+      "id": "C02",
+      "titulo": "updateOne() con $set: validar el comprobante registrado",
+      "historia_usuario": "HU14",
+      "requisito": "RF14",
+      "integrante": "Meléndez Geldres, José Luis",
+      "coleccion": "comprobantes",
+      "operacion": "updateOne",
+      "filtro": {
+        "origen": "GASTO",
+        "id_referencia": 13,
+        "monto_detectado": 210,
+        "estado_validacion": "PENDIENTE"
+      },
+      "actualizacion": {
+        "$set": {
+          "estado_validacion": "VALIDADO"
+        }
+      },
+      "comando_mongosh": "db.comprobantes.updateOne({\"origen\": \"GASTO\", \"id_referencia\": 13, \"monto_detectado\": 210, \"estado_validacion\": \"PENDIENTE\"}, {\"$set\": {\"estado_validacion\": \"VALIDADO\"}});"
+    },
+    {
+      "id": "C03",
+      "titulo": "updateMany() con $push: etiquetar todos los comprobantes de la actividad 5",
+      "historia_usuario": "HU06",
+      "requisito": "RF07",
+      "integrante": "Cuicapuza Flores, Danielynn Alejandra",
+      "coleccion": "comprobantes",
+      "operacion": "updateMany",
+      "filtro": {
+        "id_actividad": 5
+      },
+      "actualizacion": {
+        "$push": {
+          "etiquetas": "depa_miraflores"
+        }
+      },
+      "comando_mongosh": "db.comprobantes.updateMany({\"id_actividad\": 5}, {\"$push\": {\"etiquetas\": \"depa_miraflores\"}});"
+    },
+    {
+      "id": "C04",
+      "titulo": "updateOne() con $inc: aumentar temporalmente el presupuesto de la actividad 5",
+      "historia_usuario": "HU03",
+      "requisito": "RF03",
+      "integrante": "Ibarra Romero, José Alfredo",
+      "coleccion": "actividades_resumen",
+      "operacion": "updateOne",
+      "filtro": {
+        "id_actividad": 5
+      },
+      "actualizacion": {
+        "$inc": {
+          "totales.presupuesto": 100
+        }
+      },
+      "nota": "Demostración: 900 a 1000 PEN; se restaura después de la prueba.",
+      "comando_mongosh": "db.actividades_resumen.updateOne({\"id_actividad\": 5}, {\"$inc\": {\"totales.presupuesto\": 100}});"
+    },
+    {
+      "id": "C05",
+      "titulo": "deleteOne(): eliminar el comprobante de prueba",
+      "historia_usuario": "HU06",
+      "requisito": "RF07",
+      "integrante": "Tolentino Cardoza, Brenda Ivana",
+      "coleccion": "comprobantes",
+      "operacion": "deleteOne",
+      "filtro": {
+        "origen": "GASTO",
+        "id_referencia": 13,
+        "archivo.url": "https://cdn.paygrid.pe/gastos/13/super.jpg"
+      },
+      "comando_mongosh": "db.comprobantes.deleteOne({\"origen\": \"GASTO\", \"id_referencia\": 13, \"archivo.url\": \"https://cdn.paygrid.pe/gastos/13/super.jpg\"});"
+    }
+  ],
+  "pruebas_de_validacion": [
+    {
+      "coleccion": "comprobantes",
+      "resultado_esperado": "MongoServerError: Document failed validation",
+      "motivo": "origen no está en el enum y id_referencia es texto",
+      "documento": {
+        "origen": "COMPRA",
+        "id_referencia": "99",
+        "id_actividad": 1,
+        "tipo": "BOLETA",
+        "archivo": {
+          "url": "https://cdn.paygrid.pe/x.jpg",
+          "formato": "jpg"
+        },
+        "subido_por": {
+          "id_usuario": 1,
+          "nombre": "X"
+        },
+        "fecha_subida": {
+          "$date": "2026-11-29T00:00:00Z"
+        },
+        "estado_validacion": "PENDIENTE"
+      }
+    },
+    {
+      "coleccion": "actividades_resumen",
+      "resultado_esperado": "MongoServerError: Document failed validation",
+      "motivo": "faltan campos obligatorios e id_actividad es menor que 1",
+      "documento": {
+        "id_actividad": 0
+      }
+    },
+    {
+      "coleccion": "bitacora_auditoria",
+      "resultado_esperado": "MongoServerError: Document failed validation",
+      "motivo": "faltan fecha, administrador, accion, cambios y motivo",
+      "documento": {
+        "entidad": "Gasto",
+        "id_registro": 1
+      }
+    }
+  ]
+}

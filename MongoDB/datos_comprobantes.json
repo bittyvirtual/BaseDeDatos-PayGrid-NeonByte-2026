@@ -1,0 +1,356 @@
+[
+  {
+    "origen": "GASTO",
+    "id_referencia": 1,
+    "id_actividad": 1,
+    "tipo": "BOLETA",
+    "archivo": {
+      "url": "https://cdn.paygrid.pe/gastos/1/boleta.jpg",
+      "formato": "jpg",
+      "tamano_kb": 820
+    },
+    "emisor": {
+      "razon_social": "Chifa Lung Fung S.A.C.",
+      "ruc": "20512345671"
+    },
+    "items": [
+      {
+        "descripcion": "Menú ejecutivo",
+        "cantidad": 5,
+        "precio": 40.0
+      },
+      {
+        "descripcion": "Chicha morada 1L",
+        "cantidad": 2,
+        "precio": 25.0
+      }
+    ],
+    "monto_detectado": 250.0,
+    "subido_por": {
+      "id_usuario": 1,
+      "nombre": "Diego Emerson Huayta Córdova"
+    },
+    "fecha_subida": {
+      "$date": "2026-10-02T15:01:00Z"
+    },
+    "estado_validacion": "VALIDADO",
+    "etiquetas": [
+      "comida",
+      "grupal"
+    ]
+  },
+  {
+    "origen": "GASTO",
+    "id_referencia": 2,
+    "id_actividad": 1,
+    "tipo": "RECIBO",
+    "archivo": {
+      "url": "https://cdn.paygrid.pe/gastos/2/taxi.png",
+      "formato": "png",
+      "tamano_kb": 310
+    },
+    "monto_detectado": 35.0,
+    "codigo_operacion": "TX-88213",
+    "subido_por": {
+      "id_usuario": 2,
+      "nombre": "Gonzalo Calenda Chan"
+    },
+    "fecha_subida": {
+      "$date": "2026-10-02T16:01:00Z"
+    },
+    "estado_validacion": "VALIDADO",
+    "etiquetas": [
+      "movilidad"
+    ]
+  },
+  {
+    "origen": "GASTO",
+    "id_referencia": 4,
+    "id_actividad": 2,
+    "tipo": "BOLETA",
+    "archivo": {
+      "url": "https://cdn.paygrid.pe/gastos/4/impresion.jpg",
+      "formato": "jpg",
+      "tamano_kb": 640
+    },
+    "emisor": {
+      "razon_social": "Copias Express E.I.R.L.",
+      "ruc": "20601234567"
+    },
+    "items": [
+      {
+        "descripcion": "Impresión A1 a color",
+        "cantidad": 2,
+        "precio": 30.0
+      }
+    ],
+    "monto_detectado": 60.0,
+    "subido_por": {
+      "id_usuario": 3,
+      "nombre": "María Fernanda Quispe Rojas"
+    },
+    "fecha_subida": {
+      "$date": "2026-10-12T11:02:00Z"
+    },
+    "estado_validacion": "VALIDADO",
+    "etiquetas": [
+      "universidad",
+      "materiales"
+    ]
+  },
+  {
+    "origen": "GASTO",
+    "id_referencia": 7,
+    "id_actividad": 3,
+    "tipo": "FACTURA",
+    "archivo": {
+      "url": "https://cdn.paygrid.pe/gastos/7/hostal.pdf",
+      "formato": "pdf",
+      "tamano_kb": 410
+    },
+    "emisor": {
+      "razon_social": "Hostal Paracas Bay S.A.C.",
+      "ruc": "20555666777"
+    },
+    "items": [
+      {
+        "descripcion": "Habitación múltiple x 2 noches",
+        "cantidad": 3,
+        "precio": 300.0
+      }
+    ],
+    "monto_detectado": 900.0,
+    "subido_por": {
+      "id_usuario": 5,
+      "nombre": "Camila Torres Vega"
+    },
+    "fecha_subida": {
+      "$date": "2026-11-07T12:31:00Z"
+    },
+    "estado_validacion": "VALIDADO",
+    "etiquetas": [
+      "viaje",
+      "hospedaje"
+    ]
+  },
+  {
+    "origen": "GASTO",
+    "id_referencia": 8,
+    "id_actividad": 3,
+    "tipo": "BOLETA",
+    "archivo": {
+      "url": "https://cdn.paygrid.pe/gastos/8/bus.jpg",
+      "formato": "jpg",
+      "tamano_kb": 700
+    },
+    "emisor": {
+      "razon_social": "Transportes Costa Sur S.A.",
+      "ruc": "20444555666"
+    },
+    "items": [
+      {
+        "descripcion": "Pasaje Lima-Paracas ida y vuelta",
+        "cantidad": 6,
+        "precio": 90.0
+      }
+    ],
+    "monto_detectado": 540.0,
+    "subido_por": {
+      "id_usuario": 6,
+      "nombre": "Renzo Gutiérrez Lazo"
+    },
+    "fecha_subida": {
+      "$date": "2026-11-07T07:05:00Z"
+    },
+    "estado_validacion": "VALIDADO",
+    "etiquetas": [
+      "viaje",
+      "movilidad"
+    ]
+  },
+  {
+    "origen": "GASTO",
+    "id_referencia": 9,
+    "id_actividad": 3,
+    "tipo": "TICKET",
+    "archivo": {
+      "url": "https://cdn.paygrid.pe/gastos/9/tour.jpg",
+      "formato": "jpg",
+      "tamano_kb": 580
+    },
+    "items": [
+      {
+        "descripcion": "Tour Islas Ballestas",
+        "cantidad": 5,
+        "precio": 70.0
+      },
+      {
+        "descripcion": "Propina guía",
+        "cantidad": 1,
+        "precio": 70.0
+      }
+    ],
+    "monto_detectado": 420.0,
+    "subido_por": {
+      "id_usuario": 7,
+      "nombre": "Valeria Mendoza Ríos"
+    },
+    "fecha_subida": {
+      "$date": "2026-11-08T12:05:00Z"
+    },
+    "estado_validacion": "PENDIENTE",
+    "etiquetas": [
+      "viaje",
+      "en_disputa"
+    ]
+  },
+  {
+    "origen": "GASTO",
+    "id_referencia": 12,
+    "id_actividad": 5,
+    "tipo": "RECIBO",
+    "archivo": {
+      "url": "https://cdn.paygrid.pe/gastos/12/alquiler.pdf",
+      "formato": "pdf",
+      "tamano_kb": 220
+    },
+    "monto_detectado": 1500.0,
+    "codigo_operacion": "ALQ-NOV-2026",
+    "subido_por": {
+      "id_usuario": 9,
+      "nombre": "Andrea Salazar Ponce"
+    },
+    "fecha_subida": {
+      "$date": "2026-11-01T10:02:00Z"
+    },
+    "estado_validacion": "VALIDADO",
+    "etiquetas": [
+      "vivienda"
+    ]
+  },
+  {
+    "origen": "PAGO",
+    "id_referencia": 1,
+    "id_actividad": 1,
+    "tipo": "CAPTURA_YAPE",
+    "archivo": {
+      "url": "https://cdn.paygrid.pe/pagos/1/yape.png",
+      "formato": "png",
+      "tamano_kb": 150
+    },
+    "monto_detectado": 50.0,
+    "codigo_operacion": "YP-100201",
+    "subido_por": {
+      "id_usuario": 2,
+      "nombre": "Gonzalo Calenda Chan"
+    },
+    "fecha_subida": {
+      "$date": "2026-10-03T09:01:00Z"
+    },
+    "estado_validacion": "VALIDADO",
+    "etiquetas": [
+      "pago",
+      "yape"
+    ]
+  },
+  {
+    "origen": "PAGO",
+    "id_referencia": 2,
+    "id_actividad": 1,
+    "tipo": "CAPTURA_PLIN",
+    "archivo": {
+      "url": "https://cdn.paygrid.pe/pagos/2/plin.png",
+      "formato": "png",
+      "tamano_kb": 150
+    },
+    "monto_detectado": 50.0,
+    "codigo_operacion": "PL-552310",
+    "subido_por": {
+      "id_usuario": 4,
+      "nombre": "Luis Ángel Paredes Soto"
+    },
+    "fecha_subida": {
+      "$date": "2026-10-03T12:01:00Z"
+    },
+    "estado_validacion": "VALIDADO",
+    "etiquetas": [
+      "pago",
+      "plin"
+    ]
+  },
+  {
+    "origen": "PAGO",
+    "id_referencia": 6,
+    "id_actividad": 3,
+    "tipo": "VOUCHER",
+    "archivo": {
+      "url": "https://cdn.paygrid.pe/pagos/6/transfer.pdf",
+      "formato": "pdf",
+      "tamano_kb": 150
+    },
+    "monto_detectado": 150.0,
+    "codigo_operacion": "TR-998812",
+    "subido_por": {
+      "id_usuario": 1,
+      "nombre": "Diego Emerson Huayta Córdova"
+    },
+    "fecha_subida": {
+      "$date": "2026-11-09T10:01:00Z"
+    },
+    "estado_validacion": "VALIDADO",
+    "etiquetas": [
+      "pago",
+      "transferencia"
+    ]
+  },
+  {
+    "origen": "PAGO",
+    "id_referencia": 7,
+    "id_actividad": 3,
+    "tipo": "CAPTURA_YAPE",
+    "archivo": {
+      "url": "https://cdn.paygrid.pe/pagos/7/yape.png",
+      "formato": "png",
+      "tamano_kb": 150
+    },
+    "monto_detectado": 150.0,
+    "codigo_operacion": "YP-300455",
+    "subido_por": {
+      "id_usuario": 2,
+      "nombre": "Gonzalo Calenda Chan"
+    },
+    "fecha_subida": {
+      "$date": "2026-11-09T11:01:00Z"
+    },
+    "estado_validacion": "RECHAZADO",
+    "etiquetas": [
+      "pago",
+      "yape"
+    ]
+  },
+  {
+    "origen": "PAGO",
+    "id_referencia": 12,
+    "id_actividad": 5,
+    "tipo": "CAPTURA_YAPE",
+    "archivo": {
+      "url": "https://cdn.paygrid.pe/pagos/12/yape.png",
+      "formato": "png",
+      "tamano_kb": 150
+    },
+    "monto_detectado": 450.0,
+    "codigo_operacion": "YP-500111",
+    "subido_por": {
+      "id_usuario": 11,
+      "nombre": "Lucía Vargas Peña"
+    },
+    "fecha_subida": {
+      "$date": "2026-11-02T09:01:00Z"
+    },
+    "estado_validacion": "VALIDADO",
+    "etiquetas": [
+      "pago",
+      "yape"
+    ]
+  }
+]

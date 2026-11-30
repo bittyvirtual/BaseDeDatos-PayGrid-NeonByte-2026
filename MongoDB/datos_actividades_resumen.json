@@ -1,0 +1,444 @@
+[
+  {
+    "id_actividad": 1,
+    "nombre": "Almuerzo fin de TB1",
+    "categoria": "Salida gastronómica",
+    "estado": "ACTIVA",
+    "moneda": "PEN",
+    "fecha_evento": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "organizador": {
+      "id_usuario": 1,
+      "nombre": "Diego Emerson Huayta Córdova"
+    },
+    "participantes": [
+      {
+        "id_usuario": 1,
+        "nombre": "Diego Emerson Huayta Córdova",
+        "es_organizador": true,
+        "saldo_neto": 81.0
+      },
+      {
+        "id_usuario": 2,
+        "nombre": "Gonzalo Calenda Chan",
+        "es_organizador": false,
+        "saldo_neto": 21.0
+      },
+      {
+        "id_usuario": 3,
+        "nombre": "María Fernanda Quispe Rojas",
+        "es_organizador": false,
+        "saldo_neto": -12.0
+      },
+      {
+        "id_usuario": 4,
+        "nombre": "Luis Ángel Paredes Soto",
+        "es_organizador": false,
+        "saldo_neto": -21.0
+      },
+      {
+        "id_usuario": 9,
+        "nombre": "Andrea Salazar Ponce",
+        "es_organizador": false,
+        "saldo_neto": -69.0
+      }
+    ],
+    "gastos_recientes": [
+      {
+        "id_gasto": 2,
+        "concepto": "Taxi de regreso a la UPC",
+        "categoria": "Transporte/Movilidad",
+        "monto": 35.0,
+        "pagado_por": "Gonzalo Calenda Chan",
+        "fecha": {
+          "$date": "2026-10-02T15:10:00Z"
+        },
+        "estado": "VALIDO"
+      },
+      {
+        "id_gasto": 3,
+        "concepto": "Postres y bebidas individuales",
+        "categoria": "Alimentación",
+        "monto": 48.0,
+        "pagado_por": "María Fernanda Quispe Rojas",
+        "fecha": {
+          "$date": "2026-10-02T14:20:00Z"
+        },
+        "estado": "VALIDO"
+      },
+      {
+        "id_gasto": 1,
+        "concepto": "Chifa Lung Fung - menú grupal",
+        "categoria": "Alimentación",
+        "monto": 250.0,
+        "pagado_por": "Diego Emerson Huayta Córdova",
+        "fecha": {
+          "$date": "2026-10-02T13:30:00Z"
+        },
+        "estado": "VALIDO"
+      }
+    ],
+    "totales": {
+      "total_gastado": 333.0,
+      "cantidad_gastos": 3,
+      "presupuesto": 300.0
+    },
+    "actualizado_en": {
+      "$date": "2026-11-28T23:00:00Z"
+    }
+  },
+  {
+    "id_actividad": 2,
+    "nombre": "Maqueta Base de Datos",
+    "categoria": "Proyecto universitario",
+    "estado": "ACTIVA",
+    "moneda": "PEN",
+    "fecha_evento": {
+      "$date": "2026-10-15T00:00:00Z"
+    },
+    "organizador": {
+      "id_usuario": 3,
+      "nombre": "María Fernanda Quispe Rojas"
+    },
+    "participantes": [
+      {
+        "id_usuario": 3,
+        "nombre": "María Fernanda Quispe Rojas",
+        "es_organizador": true,
+        "saldo_neto": 19.0
+      },
+      {
+        "id_usuario": 1,
+        "nombre": "Diego Emerson Huayta Córdova",
+        "es_organizador": false,
+        "saldo_neto": 33.0
+      },
+      {
+        "id_usuario": 4,
+        "nombre": "Luis Ángel Paredes Soto",
+        "es_organizador": false,
+        "saldo_neto": -26.0
+      },
+      {
+        "id_usuario": 11,
+        "nombre": "Lucía Vargas Peña",
+        "es_organizador": false,
+        "saldo_neto": -26.0
+      }
+    ],
+    "gastos_recientes": [
+      {
+        "id_gasto": 5,
+        "concepto": "Cartón prensado y silicona",
+        "categoria": "Materiales académicos",
+        "monto": 44.0,
+        "pagado_por": "Diego Emerson Huayta Córdova",
+        "fecha": {
+          "$date": "2026-10-13T18:00:00Z"
+        },
+        "estado": "VALIDO"
+      },
+      {
+        "id_gasto": 4,
+        "concepto": "Impresiones A1 del diagrama ER",
+        "categoria": "Materiales académicos",
+        "monto": 60.0,
+        "pagado_por": "María Fernanda Quispe Rojas",
+        "fecha": {
+          "$date": "2026-10-12T10:00:00Z"
+        },
+        "estado": "VALIDO"
+      }
+    ],
+    "totales": {
+      "total_gastado": 104.0,
+      "cantidad_gastos": 2,
+      "presupuesto": 150.0
+    },
+    "actualizado_en": {
+      "$date": "2026-11-28T23:00:00Z"
+    }
+  },
+  {
+    "id_actividad": 3,
+    "nombre": "Viaje a Paracas",
+    "categoria": "Viaje grupal",
+    "estado": "EN_LIQUIDACION",
+    "moneda": "PEN",
+    "fecha_evento": {
+      "$date": "2026-11-07T00:00:00Z"
+    },
+    "organizador": {
+      "id_usuario": 5,
+      "nombre": "Camila Torres Vega"
+    },
+    "participantes": [
+      {
+        "id_usuario": 5,
+        "nombre": "Camila Torres Vega",
+        "es_organizador": true,
+        "saldo_neto": 371.0
+      },
+      {
+        "id_usuario": 6,
+        "nombre": "Renzo Gutiérrez Lazo",
+        "es_organizador": false,
+        "saldo_neto": 161.0
+      },
+      {
+        "id_usuario": 7,
+        "nombre": "Valeria Mendoza Ríos",
+        "es_organizador": false,
+        "saldo_neto": 41.0
+      },
+      {
+        "id_usuario": 1,
+        "nombre": "Diego Emerson Huayta Córdova",
+        "es_organizador": false,
+        "saldo_neto": 101.0
+      },
+      {
+        "id_usuario": 2,
+        "nombre": "Gonzalo Calenda Chan",
+        "es_organizador": false,
+        "saldo_neto": -379.0
+      },
+      {
+        "id_usuario": 10,
+        "nombre": "Kevin Ramos Huamán",
+        "es_organizador": false,
+        "saldo_neto": -295.0
+      }
+    ],
+    "gastos_recientes": [
+      {
+        "id_gasto": 10,
+        "concepto": "Cena de pescados",
+        "categoria": "Alimentación",
+        "monto": 330.0,
+        "pagado_por": "Diego Emerson Huayta Córdova",
+        "fecha": {
+          "$date": "2026-11-08T20:00:00Z"
+        },
+        "estado": "VALIDO"
+      },
+      {
+        "id_gasto": 9,
+        "concepto": "Tour Islas Ballestas",
+        "categoria": "Entretenimiento",
+        "monto": 420.0,
+        "pagado_por": "Valeria Mendoza Ríos",
+        "fecha": {
+          "$date": "2026-11-08T09:00:00Z"
+        },
+        "estado": "OBSERVADO"
+      },
+      {
+        "id_gasto": 7,
+        "concepto": "Hospedaje 2 noches - Hostal Paracas",
+        "categoria": "Hospedaje",
+        "monto": 900.0,
+        "pagado_por": "Camila Torres Vega",
+        "fecha": {
+          "$date": "2026-11-07T12:00:00Z"
+        },
+        "estado": "VALIDO"
+      },
+      {
+        "id_gasto": 8,
+        "concepto": "Bus Lima-Paracas ida y vuelta",
+        "categoria": "Transporte/Movilidad",
+        "monto": 540.0,
+        "pagado_por": "Renzo Gutiérrez Lazo",
+        "fecha": {
+          "$date": "2026-11-07T06:00:00Z"
+        },
+        "estado": "VALIDO"
+      }
+    ],
+    "totales": {
+      "total_gastado": 2190.0,
+      "cantidad_gastos": 4,
+      "presupuesto": 1800.0
+    },
+    "actualizado_en": {
+      "$date": "2026-11-28T23:00:00Z"
+    }
+  },
+  {
+    "id_actividad": 4,
+    "nombre": "Fulbito de los viernes",
+    "categoria": "Deporte",
+    "estado": "CERRADA",
+    "moneda": "PEN",
+    "fecha_evento": {
+      "$date": "2026-09-26T00:00:00Z"
+    },
+    "organizador": {
+      "id_usuario": 2,
+      "nombre": "Gonzalo Calenda Chan"
+    },
+    "participantes": [
+      {
+        "id_usuario": 2,
+        "nombre": "Gonzalo Calenda Chan",
+        "es_organizador": true,
+        "saldo_neto": 0.0
+      },
+      {
+        "id_usuario": 1,
+        "nombre": "Diego Emerson Huayta Córdova",
+        "es_organizador": false,
+        "saldo_neto": 0.0
+      },
+      {
+        "id_usuario": 4,
+        "nombre": "Luis Ángel Paredes Soto",
+        "es_organizador": false,
+        "saldo_neto": 0.0
+      },
+      {
+        "id_usuario": 10,
+        "nombre": "Kevin Ramos Huamán",
+        "es_organizador": false,
+        "saldo_neto": 0.0
+      }
+    ],
+    "gastos_recientes": [
+      {
+        "id_gasto": 11,
+        "concepto": "Cancha sintética 2 horas",
+        "categoria": "Alquiler de local/cancha",
+        "monto": 120.0,
+        "pagado_por": "Gonzalo Calenda Chan",
+        "fecha": {
+          "$date": "2026-09-26T19:00:00Z"
+        },
+        "estado": "VALIDO"
+      }
+    ],
+    "totales": {
+      "total_gastado": 120.0,
+      "cantidad_gastos": 1,
+      "presupuesto": 120.0
+    },
+    "actualizado_en": {
+      "$date": "2026-11-28T23:00:00Z"
+    }
+  },
+  {
+    "id_actividad": 5,
+    "nombre": "Depa Miraflores - Noviembre",
+    "categoria": "Convivencia/Roommates",
+    "estado": "ACTIVA",
+    "moneda": "PEN",
+    "fecha_evento": {
+      "$date": "2026-11-01T00:00:00Z"
+    },
+    "organizador": {
+      "id_usuario": 9,
+      "nombre": "Andrea Salazar Ponce"
+    },
+    "participantes": [
+      {
+        "id_usuario": 9,
+        "nombre": "Andrea Salazar Ponce",
+        "es_organizador": true,
+        "saldo_neto": 337.0
+      },
+      {
+        "id_usuario": 11,
+        "nombre": "Lucía Vargas Peña",
+        "es_organizador": false,
+        "saldo_neto": 97.0
+      },
+      {
+        "id_usuario": 3,
+        "nombre": "María Fernanda Quispe Rojas",
+        "es_organizador": false,
+        "saldo_neto": -434.0
+      }
+    ],
+    "gastos_recientes": [
+      {
+        "id_gasto": 14,
+        "concepto": "Internet y streaming",
+        "categoria": "Entretenimiento",
+        "monto": 129.0,
+        "pagado_por": "María Fernanda Quispe Rojas",
+        "fecha": {
+          "$date": "2026-11-06T12:00:00Z"
+        },
+        "estado": "VALIDO"
+      },
+      {
+        "id_gasto": 13,
+        "concepto": "Supermercado semanal",
+        "categoria": "Alimentación",
+        "monto": 210.0,
+        "pagado_por": "Lucía Vargas Peña",
+        "fecha": {
+          "$date": "2026-11-05T19:00:00Z"
+        },
+        "estado": "VALIDO"
+      },
+      {
+        "id_gasto": 12,
+        "concepto": "Alquiler noviembre",
+        "categoria": "Alquiler de local/cancha",
+        "monto": 1500.0,
+        "pagado_por": "Andrea Salazar Ponce",
+        "fecha": {
+          "$date": "2026-11-01T09:00:00Z"
+        },
+        "estado": "VALIDO"
+      }
+    ],
+    "totales": {
+      "total_gastado": 1839.0,
+      "cantidad_gastos": 3,
+      "presupuesto": 900.0
+    },
+    "actualizado_en": {
+      "$date": "2026-11-28T23:00:00Z"
+    }
+  },
+  {
+    "id_actividad": 6,
+    "nombre": "Cena aniversario promoción",
+    "categoria": "Salida gastronómica",
+    "estado": "EN_PLANIFICACION",
+    "moneda": "USD",
+    "fecha_evento": {
+      "$date": "2026-12-12T00:00:00Z"
+    },
+    "organizador": {
+      "id_usuario": 7,
+      "nombre": "Valeria Mendoza Ríos"
+    },
+    "participantes": [
+      {
+        "id_usuario": 7,
+        "nombre": "Valeria Mendoza Ríos",
+        "es_organizador": true,
+        "saldo_neto": 0.0
+      },
+      {
+        "id_usuario": 5,
+        "nombre": "Camila Torres Vega",
+        "es_organizador": false,
+        "saldo_neto": 0.0
+      }
+    ],
+    "gastos_recientes": [],
+    "totales": {
+      "total_gastado": 0.0,
+      "cantidad_gastos": 0,
+      "presupuesto": 500.0
+    },
+    "actualizado_en": {
+      "$date": "2026-11-28T23:00:00Z"
+    }
+  }
+]

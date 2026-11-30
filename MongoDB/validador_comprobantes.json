@@ -1,0 +1,119 @@
+{
+  "validator": {
+    "$jsonSchema": {
+      "bsonType": "object",
+      "required": [
+        "origen",
+        "id_referencia",
+        "id_actividad",
+        "tipo",
+        "archivo",
+        "subido_por",
+        "fecha_subida",
+        "estado_validacion"
+      ],
+      "properties": {
+        "origen": {
+          "enum": [
+            "GASTO",
+            "PAGO"
+          ],
+          "description": "Debe ser GASTO o PAGO"
+        },
+        "id_referencia": {
+          "bsonType": "int",
+          "minimum": 1,
+          "description": "id_gasto o id_pago de SQL Server"
+        },
+        "id_actividad": {
+          "bsonType": "int",
+          "minimum": 1,
+          "description": "Actividad a la que pertenece"
+        },
+        "tipo": {
+          "enum": [
+            "BOLETA",
+            "FACTURA",
+            "TICKET",
+            "RECIBO",
+            "CAPTURA_YAPE",
+            "CAPTURA_PLIN",
+            "VOUCHER"
+          ],
+          "description": "Tipo de evidencia"
+        },
+        "archivo": {
+          "bsonType": "object",
+          "required": [
+            "url",
+            "formato"
+          ],
+          "properties": {
+            "url": {
+              "bsonType": "string",
+              "description": "Ruta del archivo"
+            },
+            "formato": {
+              "enum": [
+                "jpg",
+                "png",
+                "pdf"
+              ]
+            },
+            "tamano_kb": {
+              "bsonType": "int",
+              "minimum": 1
+            }
+          }
+        },
+        "emisor": {
+          "bsonType": "object",
+          "description": "Solo boletas y facturas: razón social y RUC"
+        },
+        "items": {
+          "bsonType": "array",
+          "description": "Detalle de consumos (boletas, facturas, tickets)"
+        },
+        "monto_detectado": {
+          "bsonType": [
+            "double",
+            "int"
+          ],
+          "minimum": 0
+        },
+        "codigo_operacion": {
+          "bsonType": [
+            "string",
+            "null"
+          ]
+        },
+        "subido_por": {
+          "bsonType": "object",
+          "required": [
+            "id_usuario",
+            "nombre"
+          ]
+        },
+        "fecha_subida": {
+          "bsonType": "date",
+          "description": "Fecha de subida; obligatoria"
+        },
+        "estado_validacion": {
+          "enum": [
+            "PENDIENTE",
+            "VALIDADO",
+            "RECHAZADO"
+          ]
+        },
+        "etiquetas": {
+          "bsonType": "array",
+          "items": {
+            "bsonType": "string"
+          }
+        }
+      }
+    }
+  },
+  "validationLevel": "strict",
+  "validationAction": "error"
+}

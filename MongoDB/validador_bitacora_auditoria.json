@@ -1,0 +1,87 @@
+{
+  "validator": {
+    "$jsonSchema": {
+      "bsonType": "object",
+      "required": [
+        "fecha",
+        "administrador",
+        "entidad",
+        "id_registro",
+        "accion",
+        "cambios",
+        "motivo"
+      ],
+      "properties": {
+        "fecha": {
+          "bsonType": "date",
+          "description": "Fecha de la acción"
+        },
+        "administrador": {
+          "bsonType": "object",
+          "required": [
+            "id_usuario",
+            "nombre",
+            "rol"
+          ],
+          "properties": {
+            "id_usuario": {
+              "bsonType": "int",
+              "minimum": 1,
+              "description": "Id del administrador"
+            },
+            "nombre": {
+              "bsonType": "string",
+              "description": "Nombre"
+            },
+            "rol": {
+              "enum": [
+                "ADMIN_GENERAL",
+                "SOPORTE_BASICO"
+              ]
+            }
+          }
+        },
+        "entidad": {
+          "enum": [
+            "Gasto",
+            "Pago",
+            "Usuario",
+            "Actividad"
+          ],
+          "description": "Entidad afectada"
+        },
+        "id_registro": {
+          "bsonType": "int",
+          "minimum": 1,
+          "description": "Id del registro afectado"
+        },
+        "accion": {
+          "enum": [
+            "INSERT",
+            "UPDATE",
+            "DELETE",
+            "ANULACION",
+            "AJUSTE",
+            "SUSPENSION"
+          ]
+        },
+        "cambios": {
+          "bsonType": "array",
+          "minItems": 1,
+          "items": {
+            "bsonType": "object",
+            "required": [
+              "campo"
+            ]
+          }
+        },
+        "motivo": {
+          "bsonType": "string",
+          "description": "Justificación; obligatoria"
+        }
+      }
+    }
+  },
+  "validationLevel": "strict",
+  "validationAction": "error"
+}

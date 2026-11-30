@@ -1,0 +1,49 @@
+[
+  {
+    "fecha": {
+      "$date": "2026-10-14T09:00:00Z"
+    },
+    "administrador": {
+      "id_usuario": 15,
+      "nombre": "Carla Benavides Ortiz",
+      "rol": "ADMIN_GENERAL"
+    },
+    "entidad": "Gasto",
+    "id_registro": 6,
+    "accion": "ANULACION",
+    "cambios": [
+      {
+        "campo": "estado",
+        "valor_anterior": "VALIDO",
+        "valor_nuevo": "ANULADO"
+      },
+      {
+        "campo": "impacto_financiero",
+        "valor_anterior": 60.0,
+        "valor_nuevo": 0.0
+      }
+    ],
+    "motivo": "Gasto duplicado - reporte 3"
+  },
+  {
+    "fecha": {
+      "$date": "2026-11-21T08:00:00Z"
+    },
+    "administrador": {
+      "id_usuario": 15,
+      "nombre": "Carla Benavides Ortiz",
+      "rol": "ADMIN_GENERAL"
+    },
+    "entidad": "Usuario",
+    "id_registro": 8,
+    "accion": "SUSPENSION",
+    "cambios": [
+      {
+        "campo": "estado_usuario",
+        "valor_anterior": "ACTIVO",
+        "valor_nuevo": "SUSPENDIDO"
+      }
+    ],
+    "motivo": "Intentos fallidos repetidos"
+  }
+]
