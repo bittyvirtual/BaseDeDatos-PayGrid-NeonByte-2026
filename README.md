@@ -1,0 +1,1 @@
+# BaseDeDatos-PayGrid-NeonByte-2026
